@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EntityStatsResource" format=3 uid="uid://dsl6i0lx6n68f"]
+
+[ext_resource type="Script" uid="uid://5d370cokxsid" path="res://base_classes/entity_stats_resource.gd" id="1_cxc1s"]
+
+[resource]
+script = ExtResource("1_cxc1s")
+max_health = 100.0
+metadata/_custom_type_script = "uid://5d370cokxsid"
