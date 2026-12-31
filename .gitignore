@@ -22,4 +22,8 @@ mono_crash.*.json
 # Export outputs
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
+<<<<<<< HEAD
 # *.pck
+=======
+# *.pck
+>>>>>>> a788ed5c4923998ea3bedd5bac293d0f314c936e
