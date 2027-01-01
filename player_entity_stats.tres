@@ -4,5 +4,4 @@
 
 [resource]
 script = ExtResource("1_klyg0")
-max_health = 100.0
 metadata/_custom_type_script = "uid://5d370cokxsid"

@@ -1,6 +1,5 @@
 class_name Entity extends CharacterBody2D
 
-
 @export var health_component:Component
 @export var hitbox_component:Component
 @export var entity_stats:EntityStatsResource
