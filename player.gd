@@ -10,7 +10,8 @@ func _physics_process(delta: float) -> void:
 	var velocity_vector = Vector2(input_dir.x, input_dir.y).normalized() * SPEED
 	if input_dir:
 		velocity = velocity_vector
-		animation_tree.set("parameters/walk/blend_position", velocity_vector)
+		animation_tree.set("parameters/walk/blend_position", input_dir)
+		#animation_tree.set("parameters/walk/blend_position", velocity_vector)
 		
 	else:
 		velocity = Vector2.ZERO
