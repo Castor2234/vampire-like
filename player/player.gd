@@ -1,9 +1,7 @@
-extends Entity
-
+class_name Player extends Entity
 
 const SPEED = 150.0
 @export var animation_tree:AnimationTree
-
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")

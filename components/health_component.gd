@@ -2,8 +2,8 @@ extends Component
 
 
 @export var health_bar:ProgressBar
-var health:int
-var max_health:int
+var health:float
+var max_health:float
 
 func _ready() -> void:
 	max_health = component_owner.entity_stats.max_health
@@ -11,13 +11,13 @@ func _ready() -> void:
 	health = max_health
 	update()
 
-func damage(value:int) -> void:
+func take_damage(value:float) -> void:
 	health -= value
 	if health <= 0:
 		component_owner.kill()
 	update()
 	
-func heal(value:int) -> void:
+func heal(value:float) -> void:
 	health += value
 	update()
 

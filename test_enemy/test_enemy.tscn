@@ -3,21 +3,19 @@
 [ext_resource type="Script" uid="uid://bx0a77juknt10" path="res://base_classes/enemy.gd" id="1_mp6rv"]
 [ext_resource type="PackedScene" uid="uid://bhghmjanbpb8i" path="res://components/health_component.tscn" id="2_mp6rv"]
 [ext_resource type="Resource" uid="uid://dsl6i0lx6n68f" path="res://test_enemy/test_enemy_entity_stats.tres" id="2_xxvdd"]
-[ext_resource type="PackedScene" uid="uid://cw1n4lvqvm177" path="res://components/hitbox_component.tscn" id="3_xxvdd"]
 [ext_resource type="Texture2D" uid="uid://dwrtgnqk0npfu" path="res://test_enemy/Screenshot From 2026-12-31 19-26-05.png" id="4_e1xrg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n21r7"]
 radius = 4.0
 height = 22.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x4eh8"]
-size = Vector2(25, 28.25)
-
-[node name="test_enemy" type="CharacterBody2D" unique_id=1186200813 node_paths=PackedStringArray("health_component", "hitbox_component")]
+[node name="test_enemy" type="CharacterBody2D" unique_id=1186200813 node_paths=PackedStringArray("health_component")]
+collision_layer = 4
+collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_mp6rv")
+contact_damage = 2.0
 health_component = NodePath("health_component")
-hitbox_component = NodePath("hitbox_component")
 entity_stats = ExtResource("2_xxvdd")
 metadata/_custom_type_script = "uid://decb8de7nbjgp"
 metadata/_tc_uuid = "224537265559636623"
@@ -31,14 +29,6 @@ metadata/_tc_uuid = "910805762553091045"
 [node name="health_component" parent="." unique_id=980740835 instance=ExtResource("2_mp6rv")]
 position = Vector2(0, -38)
 metadata/_tc_uuid = "1850138645744210112"
-
-[node name="hitbox_component" parent="." unique_id=2112468063 instance=ExtResource("3_xxvdd")]
-metadata/_tc_uuid = "1077195151349060880"
-
-[node name="area_shape" type="CollisionShape2D" parent="hitbox_component" unique_id=1855790282]
-position = Vector2(0, -12.875)
-shape = SubResource("RectangleShape2D_x4eh8")
-metadata/_tc_uuid = "8087099071843435179"
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=1039127314]
 position = Vector2(0, -13)

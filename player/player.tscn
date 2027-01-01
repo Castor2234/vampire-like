@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://couqi6yw531fj"]
 
-[ext_resource type="Script" uid="uid://dnqha1ijom28j" path="res://player.gd" id="1_4flbx"]
-[ext_resource type="Resource" uid="uid://cco202ns1sgua" path="res://player_entity_stats.tres" id="2_hqtel"]
-[ext_resource type="Texture2D" uid="uid://b72vgy5awbkim" path="res://Texture/TX Player.png" id="2_onrkg"]
-[ext_resource type="PackedScene" uid="uid://bhghmjanbpb8i" path="res://components/health_component.tscn" id="3_i3pqv"]
-[ext_resource type="PackedScene" uid="uid://dfc04yb4crwlf" path="res://components/damage_component.tscn" id="5_sweqy"]
+[ext_resource type="Script" uid="uid://dnqha1ijom28j" path="res://player/player.gd" id="1_yw30f"]
+[ext_resource type="Resource" uid="uid://cco202ns1sgua" path="res://player/player_entity_stats.tres" id="2_yw30f"]
+[ext_resource type="Texture2D" uid="uid://b72vgy5awbkim" path="res://Texture/TX Player.png" id="3_g6k8r"]
+[ext_resource type="PackedScene" uid="uid://bhghmjanbpb8i" path="res://components/health_component.tscn" id="4_boad6"]
+[ext_resource type="Script" uid="uid://uavdvu3bcux2" path="res://player/contact_area.gd" id="5_qjkh3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sh265"]
 height = 24.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("3_g6k8r")
 region = Rect2(32, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("3_g6k8r")
 region = Rect2(0, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("3_g6k8r")
 region = Rect2(64, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("3_g6k8r")
 region = Rect2(96, 0, 32, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4flbx"]
@@ -210,16 +210,17 @@ _data = {
 &"walk_right": SubResource("Animation_2hs0m")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
-radius = 15.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_heqr2"]
+radius = 13.0
+height = 28.0
 
-[node name="player" type="CharacterBody2D" unique_id=591532153 node_paths=PackedStringArray("animation_tree", "health_component", "hitbox_component")]
+[node name="player" type="CharacterBody2D" unique_id=591532153 node_paths=PackedStringArray("animation_tree", "health_component") groups=["player"]]
+collision_layer = 2
 motion_mode = 1
-script = ExtResource("1_4flbx")
+script = ExtResource("1_yw30f")
 animation_tree = NodePath("animation_tree")
 health_component = NodePath("health_component")
-hitbox_component = NodePath("damage_component")
-entity_stats = ExtResource("2_hqtel")
+entity_stats = ExtResource("2_yw30f")
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=955866335]
 position = Vector2(0, -8)
@@ -240,11 +241,15 @@ parameters/walk/observer = null
 [node name="animation_player" type="AnimationPlayer" parent="." unique_id=438395769]
 libraries/ = SubResource("AnimationLibrary_hqtel")
 
-[node name="health_component" parent="." unique_id=980740835 instance=ExtResource("3_i3pqv")]
+[node name="health_component" parent="." unique_id=980740835 instance=ExtResource("4_boad6")]
 position = Vector2(0, -48)
 
-[node name="damage_component" parent="." unique_id=1846834564 instance=ExtResource("5_sweqy")]
-position = Vector2(0, -8)
+[node name="contact_area" type="Area2D" parent="." unique_id=973254961]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("5_qjkh3")
 
-[node name="shape" type="CollisionShape2D" parent="damage_component" unique_id=779072070]
-shape = SubResource("CircleShape2D_hqtel")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="contact_area" unique_id=2142894401]
+position = Vector2(0, -8)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_heqr2")
